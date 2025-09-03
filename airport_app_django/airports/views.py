@@ -9,7 +9,7 @@ import json
 
 # Create your views here.
 
-def airport_distance(request):
+def airport_distance_view(request):
     return render(request, 'airport_distance.html')
 
 @csrf_exempt # Desactivar CSRF para simplificar las pruebas con herramientas externas
@@ -55,28 +55,30 @@ def calculate_distance(request):
             }
             
             # Realizar la peticion POST
-            response_post = request.post(f'{base_url}/distance', json=airports_data, timeout=10)
+            response_post = requests.post(f'{base_url}/distance', json=airports_data, timeout=10)
             
             if response_post.status_code == 200:
                 datos = response_post.json()
                 
                 # Extraer informacion de la respuesta
                 result_data = {
-                    'succes': True,
-                    'codigo': datos['data']['id'],
+                    'success': True,
+                    'codigo': datos["data"]["id"],
                     'aeropuerto_origen': {
-                        'nombre': datos['data']['attributes']['from_airport']['name'],
-                        'ciudad': datos['data']['attributes']['from_airport']['city'],
+                        'nombre': datos["data"]["attributes"]["from_airport"]["name"],
+                        'ciudad': datos["data"]["attributes"]["from_airport"]["city"],
+                        'pais': datos["data"]["attributes"]["from_airport"]["country"],
                         'codigo': aeropuerto_origen
                     },
                     'aeropuerto_destino': {
-                        'nombre': datos['data']['attributes']['to_airport']['name'],
-                        'ciudad': datos['data']['attributes']['to_airport']['city'],
+                        'nombre': datos["data"]["attributes"]["to_airport"]["name"],
+                        'ciudad': datos["data"]["attributes"]["to_airport"]["city"],
+                        'pais': datos["data"]["attributes"]["to_airport"]["country"],
                         'codigo': aeropuerto_destino
                     },
-                    'distancia_km': datos['data']['attributes']['kilometers'],
-                    'distancia_millas': datos['data']['attributes']['miles'],
-                    'distancia_millas_nauticas': datos['data']['attributes']['nautical_miles']
+                    'distancia_km': datos["data"]["attributes"]["kilometers"],
+                    'distancia_millas': datos["data"]["attributes"]["miles"],
+                    'distancia_millas_nauticas': datos["data"]["attributes"]["nautical_miles"],
                 }
                 
                 return JsonResponse(result_data)
@@ -103,7 +105,7 @@ def calculate_distance(request):
                 'error': f'Error inesperado: {str(e)}'
             })
             
-            return JsonResponse({
-                'success': False,
-                'error': 'Metodo no permitido'
-            })
+    return JsonResponse({
+        'success': False,
+        'error': 'Metodo no permitido'
+    })

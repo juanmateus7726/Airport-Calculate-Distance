@@ -4,6 +4,6 @@ from . import views
 app_name = 'airports'
 
 urlpatterns = [
-    path('', views.aiport_distance_view, name='airport_distance'),
+    path('', views.airport_distance_view, name='airport_distance'),
     path('calculate/', views.calculate_distance, name='calculate_distance'),
 ]
